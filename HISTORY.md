@@ -1,4 +1,7 @@
 v2.0:
+- `ImageUploader::removeImage()` deletes the stored file again. It nulled the path before reading it, so
+  Flysystem received null and the file stayed in the storage. An image never uploaded, or whose file is
+  already gone, is now detached without touching the storage
 - BREAKING: `ImageAwareInterface::setImage()` accepts null, so that a single image can be optional. An
   implementation declaring a non nullable parameter has to widen it to `?ImageInterface`. Saving an
   `ImageAwareInterface` entity without an image no longer fails on a TypeError in the upload listener,

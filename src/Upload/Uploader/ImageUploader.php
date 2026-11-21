@@ -54,11 +54,15 @@ final readonly class ImageUploader implements ImageUploaderInterface
 
     public function removeImage(ImageInterface $image): void
     {
-        if (!$this->filesystem->has($image->getPath())) {
-            return;
-        }
+        // The path is read before the image is detached, which nulls it. The image is detached even when
+        // there is no file to delete: one never uploaded, or already gone from the storage.
+        $path = $image->getPath();
         $image->setPath(null);
         $image->setOwner(null);
-        $this->filesystem->delete($image->getPath());
+
+        if ($path === null || !$this->filesystem->has($path)) {
+            return;
+        }
+        $this->filesystem->delete($path);
     }
 }
