@@ -1,4 +1,8 @@
 v2.0:
+- SECURITY: the `between` comparator of a text filter binds its bounds as query parameters. It spliced
+  the submitted values into the DQL, which was an injection from the filter form; it only stayed out of
+  reach because an inverted check rejected every valid pair of bounds. The value is an array of two
+  bounds, and an empty bound leaves the range open on that side
 - a filter left empty in the filter form is no longer applied. Every field of the form was, so an `equals`
   filter left blank compared the column against null and emptied the list. A value is empty when it is
   null, an empty string, or an array or collection whose every element is empty

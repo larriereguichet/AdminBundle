@@ -189,27 +189,59 @@ final class TextFilterApplicatorTest extends TestCase
     }
 
     #[Test]
-    public function itThrowsOnBetweenFilterWithExactlyTwoValues(): void
+    public function itThrowsOnBetweenFilterWithoutTwoBounds(): void
     {
         $filter = new TextFilter('search', 'between', 'and', TextType::class, [], ['title']);
-        $qb = $this->buildQueryBuilder('book');
-        $qb->method('expr')->willReturn(new Expr());
 
         $this->expectException(Exception::class);
+        $this->expectExceptionMessage('The value of the "between" filter "search" is invalid, expected an array of 2 bounds, got 3 values');
 
-        $this->applicator->apply($this->makeOperation(), $filter, $qb, ['2024-01-01', '2024-12-31']);
+        $this->applicator->apply($this->makeOperation(), $filter, $this->createRealQueryBuilder(), ['a', 'b', 'c']);
     }
 
     #[Test]
-    public function itAppliesBetweenFilterWithThreeValues(): void
+    public function itBindsBothBoundsOfABetweenFilter(): void
     {
-        $filter = new TextFilter('search', 'between', 'and', TextType::class, [], ['title']);
-        $qb = $this->buildQueryBuilder('book');
-        $qb->method('expr')->willReturn(new Expr());
-        $qb->expects($this->once())->method('andWhere')->willReturnSelf();
-        $qb->expects($this->exactly(2))->method('setParameter')->willReturnSelf();
+        $filter = new TextFilter('price', 'between', 'and', TextType::class, [], ['price', 'salePrice']);
+        $qb = $this->createRealQueryBuilder();
 
-        $this->applicator->apply($this->makeOperation(), $filter, $qb, ['2024-01-01', '2024-06-30', '2024-12-31']);
+        $this->applicator->apply($this->makeOperation(), $filter, $qb, ['10', '20']);
+
+        self::assertSame(
+            'SELECT book FROM App\Entity\Book book WHERE (book.price >= :filter_price_from AND book.price <= :filter_price_to)'
+            .' OR (book.salePrice >= :filter_price_from AND book.salePrice <= :filter_price_to)',
+            $qb->getDQL(),
+        );
+        self::assertSame('10', $qb->getParameter('filter_price_from')?->getValue());
+        self::assertSame('20', $qb->getParameter('filter_price_to')?->getValue());
+    }
+
+    #[Test]
+    public function itNeverSplicesTheBoundsIntoTheQuery(): void
+    {
+        $filter = new TextFilter('price', 'between', 'and', TextType::class, [], ['price']);
+        $qb = $this->createRealQueryBuilder();
+
+        $this->applicator->apply($this->makeOperation(), $filter, $qb, ['1 OR 1=1', '2']);
+
+        self::assertStringNotContainsString('1=1', $qb->getDQL());
+        self::assertSame('1 OR 1=1', $qb->getParameter('filter_price_from')?->getValue());
+    }
+
+    #[Test]
+    public function itLeavesABetweenFilterOpenOnAnEmptyBound(): void
+    {
+        $filter = new TextFilter('price', 'between', 'and', TextType::class, [], ['price']);
+
+        $lowerOnly = $this->createRealQueryBuilder();
+        $this->applicator->apply($this->makeOperation(), $filter, $lowerOnly, ['10', null]);
+        self::assertSame('SELECT book FROM App\Entity\Book book WHERE book.price >= :filter_price_from', $lowerOnly->getDQL());
+        self::assertNull($lowerOnly->getParameter('filter_price_to'));
+
+        $upperOnly = $this->createRealQueryBuilder();
+        $this->applicator->apply($this->makeOperation(), $filter, $upperOnly, ['', '20']);
+        self::assertSame('SELECT book FROM App\Entity\Book book WHERE book.price <= :filter_price_to', $upperOnly->getDQL());
+        self::assertNull($upperOnly->getParameter('filter_price_from'));
     }
 
     protected function setUp(): void
@@ -217,6 +249,14 @@ final class TextFilterApplicatorTest extends TestCase
         $this->registry = $this->createStub(Registry::class);
         $this->registry->method('getManagerForClass')->willReturn($this->createStub(EntityManagerInterface::class));
         $this->applicator = new TextFilterApplicator($this->registry);
+    }
+
+    private function createRealQueryBuilder(): QueryBuilder
+    {
+        $entityManager = $this->createStub(EntityManagerInterface::class);
+        $entityManager->method('getExpressionBuilder')->willReturn(new Expr());
+
+        return (new QueryBuilder($entityManager))->select('book')->from('App\Entity\Book', 'book');
     }
 
     private function buildQueryBuilder(string $rootAlias): MockObject
