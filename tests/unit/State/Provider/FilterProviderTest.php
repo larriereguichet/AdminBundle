@@ -11,6 +11,7 @@ use LAG\AdminBundle\Metadata\Attribute\Index;
 use LAG\AdminBundle\Metadata\Attribute\TextFilter;
 use LAG\AdminBundle\State\Provider\FilterProvider;
 use LAG\AdminBundle\State\Provider\ProviderInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -109,6 +110,51 @@ final class FilterProviderTest extends TestCase
         $this->filterApplicator->expects($this->never())->method('apply');
 
         $this->provider->provide($operation, [], $context);
+    }
+
+    /** @return iterable<string, array{mixed}> */
+    public static function emptyValues(): iterable
+    {
+        yield 'null' => [null];
+        yield 'empty string' => [''];
+        yield 'empty array' => [[]];
+        yield 'range without bounds' => [['from' => null, 'to' => null]];
+        yield 'empty collection' => [new ArrayCollection()];
+    }
+
+    #[Test]
+    #[DataProvider('emptyValues')]
+    public function itSkipsEmptyFilterValues(mixed $value): void
+    {
+        $operation = (new Index())->withFilter(new TextFilter(name: 'status', comparator: 'equals'));
+        $this->decorated->method('provide')->willReturn($this->createStub(QueryBuilder::class));
+
+        $this->filterApplicator->expects($this->never())->method('supports');
+        $this->filterApplicator->expects($this->never())->method('apply');
+
+        $this->provider->provide($operation, [], ['filters' => ['status' => $value]]);
+    }
+
+    /** @return iterable<string, array{mixed}> */
+    public static function nonEmptyValues(): iterable
+    {
+        yield 'zero' => ['0'];
+        yield 'false' => [false];
+        yield 'range with one bound' => [['from' => new \DateTimeImmutable(), 'to' => null]];
+        yield 'collection with an entity' => [new ArrayCollection([new \stdClass()])];
+    }
+
+    #[Test]
+    #[DataProvider('nonEmptyValues')]
+    public function itAppliesNonEmptyFilterValues(mixed $value): void
+    {
+        $operation = (new Index())->withFilter(new TextFilter(name: 'status', comparator: 'equals'));
+        $this->decorated->method('provide')->willReturn($this->createStub(QueryBuilder::class));
+
+        $this->filterApplicator->method('supports')->willReturn(true);
+        $this->filterApplicator->expects($this->once())->method('apply');
+
+        $this->provider->provide($operation, [], ['filters' => ['status' => $value]]);
     }
 
     protected function setUp(): void
