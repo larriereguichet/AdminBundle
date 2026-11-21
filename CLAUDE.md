@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-**LAG AdminBundle** (`lag/adminbundle`) is a Symfony 7.0+ bundle (PHP 8.4+) that generates administration interfaces from PHP attributes. Resources are declared with `#[Resource]` on entity classes; the bundle generates routes, controllers, grids, forms, and menus from that metadata at boot time.
+**LAG AdminBundle** (`lag/adminbundle`) is a Symfony 7.0+ bundle (PHP 8.5+) that generates administration interfaces from PHP attributes. Resources are declared with `#[Resource]` on entity classes; the bundle generates routes, controllers, grids, forms, and menus from that metadata at boot time.
 
 ## Project rules
 
@@ -78,7 +78,7 @@ Functional tests require a MySQL database on `127.0.0.1:3366` (non-standard port
 | Backward compatibility | `make bc.check` | public API vs `FROM`, default the last tag |
 
 CI (`.github/workflows/ci.yaml`) runs the unit and functional suites, php-cs-fixer, phpstan,
-var-dump-check and Rector on PHP 8.4 for every push. `make bc.check` is the only local-only gate.
+var-dump-check and Rector on PHP 8.5 and 8.6 for every push. `make bc.check` is the only local-only gate.
 
 The backward compatibility checker caps `symfony/console` at `^7.4`, so it is installed in its own
 composer project under `tools/bc-check/` rather than in `require-dev`, where it would drag the whole
