@@ -1,4 +1,6 @@
 v2.0:
+- BREAKING: `ImageTrait` moved from `LAG\AdminBundle\Image` to `LAG\AdminBundle\Entity`, next to the
+  `Image` entity, since it carries the Doctrine mapping. Update the `use` statement of every entity using it
 - SECURITY: the `permissions` declared on a resource or an operation are enforced again. AccessListener
   was tagged on kernel.request with no priority, so it ran before InitializeResourceContextListener
   filled the resource context at -255; it found no operation, returned without voting, and granted
