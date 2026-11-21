@@ -1,4 +1,6 @@
 v2.0:
+- a text filter declared without `properties` filters on the property of its name. It left the query
+  unfiltered, since its applicator had no column to compare
 - SECURITY: the `between` comparator of a text filter binds its bounds as query parameters. It spliced
   the submitted values into the DQL, which was an injection from the filter form; it only stayed out of
   reach because an inverted check rejected every valid pair of bounds. The value is an array of two

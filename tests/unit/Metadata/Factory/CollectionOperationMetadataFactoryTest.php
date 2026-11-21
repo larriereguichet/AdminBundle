@@ -156,6 +156,29 @@ final class CollectionOperationMetadataFactoryTest extends TestCase
         self::assertSame('author', $resultFilter->getProperty());
     }
 
+    #[Test]
+    public function itFiltersATextFilterWithoutPropertiesOnTheColumnOfItsName(): void
+    {
+        $resource = $this->buildResource(new Resource(
+            shortName: 'book',
+            application: 'admin',
+            resourceClass: \stdClass::class,
+            operations: [new Index(filters: [
+                new TextFilter(name: 'title'),
+                new TextFilter(name: 'search', properties: ['title', 'isbn']),
+            ])],
+        ));
+        $decorated = $this->createStub(ResourceMetadataFactoryInterface::class);
+        $decorated->method('createMetadata')->willReturn($resource);
+
+        $filters = array_values(current((new CollectionOperationMetadataFactory($decorated))->createMetadata('admin.book')->getOperations())->getFilters());
+
+        self::assertInstanceOf(TextFilter::class, $filters[0]);
+        self::assertSame(['title'], $filters[0]->getProperties());
+        self::assertInstanceOf(TextFilter::class, $filters[1]);
+        self::assertSame(['title', 'isbn'], $filters[1]->getProperties());
+    }
+
     private function buildResource(Resource $resource): ResourceMetadataInterface
     {
         $operations = [];

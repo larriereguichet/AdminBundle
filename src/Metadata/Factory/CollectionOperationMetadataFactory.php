@@ -6,6 +6,7 @@ namespace LAG\AdminBundle\Metadata\Factory;
 
 use LAG\AdminBundle\Form\Type\Resource\FilterType;
 use LAG\AdminBundle\Metadata\Attribute\EntityFilter;
+use LAG\AdminBundle\Metadata\Attribute\TextFilter;
 use LAG\AdminBundle\Metadata\CollectionOperationMetadataInterface;
 use LAG\AdminBundle\Metadata\ResourceMetadataInterface;
 
@@ -47,6 +48,11 @@ final readonly class CollectionOperationMetadataFactory implements ResourceMetad
                     if ($filter->getProperty() === null) {
                         $filter = $filter->withProperty($filter->getName());
                     }
+                }
+
+                // Without properties, the applicator has no column to compare and leaves the query unfiltered
+                if ($filter instanceof TextFilter && $filter->getProperties() === null) {
+                    $filter = $filter->withProperties([$filter->getName()]);
                 }
                 $filters[$index] = $filter->withFormOptions($formOptions);
             }
