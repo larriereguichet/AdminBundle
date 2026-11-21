@@ -125,6 +125,73 @@ final class ImageUploaderTest extends TestCase
         $this->createUploader('images/an-image.jpg')->uploadImage($image);
     }
 
+    #[Test]
+    public function itRemovesTheFileOfAnImage(): void
+    {
+        $image = new Image();
+        $image->setPath('images/an-image.jpg');
+        $image->setOwner(new \stdClass());
+
+        $this->filesystem
+            ->expects($this->once())
+            ->method('has')
+            ->with('images/an-image.jpg')
+            ->willReturn(true)
+        ;
+        $this->filesystem
+            ->expects($this->once())
+            ->method('delete')
+            ->with('images/an-image.jpg')
+        ;
+
+        $this->createUploader('unused')->removeImage($image);
+
+        self::assertNull($image->getPath());
+        self::assertNull($image->getOwner());
+    }
+
+    #[Test]
+    public function itDetachesAnImageWhoseFileIsAlreadyGone(): void
+    {
+        $image = new Image();
+        $image->setPath('images/a-missing-image.jpg');
+        $image->setOwner(new \stdClass());
+
+        $this->filesystem
+            ->method('has')
+            ->willReturn(false)
+        ;
+        $this->filesystem
+            ->expects($this->never())
+            ->method('delete')
+        ;
+
+        $this->createUploader('unused')->removeImage($image);
+
+        self::assertNull($image->getPath());
+        self::assertNull($image->getOwner());
+    }
+
+    #[Test]
+    public function itRemovesAnImageThatWasNeverUploaded(): void
+    {
+        $image = new Image();
+        $image->setOwner(new \stdClass());
+
+        $this->filesystem
+            ->expects($this->never())
+            ->method('has')
+        ;
+        $this->filesystem
+            ->expects($this->never())
+            ->method('delete')
+        ;
+
+        $this->createUploader('unused')->removeImage($image);
+
+        self::assertNull($image->getOwner());
+    }
+
     protected function setUp(): void
     {
         $this->filesystem = $this->createMock(FilesystemOperator::class);
