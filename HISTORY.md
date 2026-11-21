@@ -1,6 +1,10 @@
 v2.0:
 - BREAKING: `ImageTrait` moved from `LAG\AdminBundle\Image` to `LAG\AdminBundle\Entity`, next to the
   `Image` entity, since it carries the Doctrine mapping. Update the `use` statement of every entity using it
+- BREAKING: `ImageInterface` gains `getFilter()` and `setFilter()`, and `ImageTrait` a nullable `filter`
+  column holding the name of the LiipImagine filter set the image is rendered with. Generate a Doctrine
+  migration for every entity using the trait. A class implementing `ImageInterface` without the trait has
+  to add both methods
 - SECURITY: the `permissions` declared on a resource or an operation are enforced again. AccessListener
   was tagged on kernel.request with no priority, so it ran before InitializeResourceContextListener
   filled the resource context at -255; it found no operation, returned without voting, and granted

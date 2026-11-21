@@ -22,6 +22,13 @@ interface ImageInterface
 
     public function setPath(?string $path): void;
 
+    /**
+     * Name of the LiipImagine filter set used to render the image. Null lets the renderer pick its default.
+     */
+    public function getFilter(): ?string;
+
+    public function setFilter(?string $filter): void;
+
     public function getOwner(): mixed;
 
     public function setOwner(?object $owner): void;

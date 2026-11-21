@@ -22,6 +22,7 @@ final class ImageTest extends TestCase
         self::assertNull($image->getType());
         self::assertNull($image->getPath());
         self::assertNull($image->getName());
+        self::assertNull($image->getFilter());
         self::assertNull($image->getOwner());
 
         $image->setId(42);
@@ -44,6 +45,12 @@ final class ImageTest extends TestCase
 
         $image->setName('image.png');
         self::assertSame('image.png', $image->getName());
+
+        $image->setFilter('homepage_banner');
+        self::assertSame('homepage_banner', $image->getFilter());
+
+        $image->setFilter(null);
+        self::assertNull($image->getFilter());
 
         $owner = new \stdClass();
         $image->setOwner($owner);
