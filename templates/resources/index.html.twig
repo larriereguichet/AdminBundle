@@ -11,8 +11,12 @@
         {% endblock %}
 
         {% block filters %}
-            {# TODO #}
-{#            {% if filterForm %}<twig:lag_admin:filters form="{{ filterForm }}"></twig:lag_admin:filters>{% endif %}#}
+            {% set filterForm = filterForm ?? null %}
+
+            {# Every collection operation gets a filter form, which has no field when no filter is declared #}
+            {% if filterForm and filterForm.children|length > 0 %}
+                <twig:lag_admin:filters :form="filterForm" :show="app.request.query.has(filterForm.vars.name)" />
+            {% endif %}
         {% endblock %}
 
         {% block grid %}

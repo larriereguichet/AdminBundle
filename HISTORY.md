@@ -1,4 +1,9 @@
 v2.0:
+- the filter form is rendered on index pages again, above the grid, for an operation that declares
+  filters. It was commented out, so filters could only be applied through the query string. The form is
+  a native `<details>` disclosure, open when the list is filtered, styled with Bootstrap 5 and
+  bootstrap-icons instead of Font Awesome. The `lag_admin:filters` component is now registered, and
+  `DateRangeType` renders its two dates side by side
 - the `DateRangeFilter` filters a date or datetime property between two optional dates, both days
   included: `new DateRangeFilter(name: 'publishedAt')`. Its `DateRangeType` form submits
   `['from' => ?DateTimeImmutable, 'to' => ?DateTimeImmutable]`, "from" at the start of its day and "to"
