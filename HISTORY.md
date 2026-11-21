@@ -1,4 +1,6 @@
 v2.0:
+- BREAKING: PHP 8.5 is the minimum version, and the bundle is tested on PHP 8.5 and 8.6. PHP 8.4
+  is no longer supported: upgrade PHP before upgrading the bundle
 - the filter panel fits its fields instead of spanning the whole content width, keeps each field at a
   usable width, and aligns the fields on their bottom edge, so that a date range, which stacks its
   legend above its labels, lines up with the fields around it

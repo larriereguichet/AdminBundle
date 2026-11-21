@@ -5,7 +5,7 @@ Write code that already passes them instead of relying on the fixer.
 
 ## PHP
 
-- PHP **8.4** minimum. Symfony **7.0** minimum. Use modern syntax: constructor property
+- PHP **8.5** minimum. Symfony **7.0** minimum. Use modern syntax: constructor property
   promotion, readonly properties, enums, first-class callables, `match`, named arguments
   for optional metadata arguments.
 - `declare(strict_types=1);` on every PHP file (enforced by `declare_strict_types`).

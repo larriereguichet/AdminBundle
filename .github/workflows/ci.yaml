@@ -12,9 +12,11 @@ jobs:
             composer_version: 2
             COREPACK_ENABLE_DOWNLOAD_PROMPT: 0
         strategy:
+            fail-fast: false
             matrix:
                 php_version:
-                    - '8.4'
+                    - '8.5'
+                    - '8.6'
         steps:
             -   uses: actions/checkout@v3
 
@@ -24,7 +26,7 @@ jobs:
                     path: |
                         node_modules
                         vendor
-                    key: ${{ runner.os }}-vendor
+                    key: ${{ runner.os }}-php${{ matrix.php_version }}-vendor
 
             -   name: Setup PHP with extensions
                 uses: shivammathur/setup-php@v2
@@ -32,7 +34,8 @@ jobs:
                     php-version: ${{ matrix.php_version }}
                     extensions: ${{ env.extensions }}
                     ini-values: memory_limit=-1
-                    coverage: pcov
+                    # No job publishes the coverage reports, and pcov does not build on PHP 8.6 yet.
+                    coverage: none
                     tools: composer, php-cs-fixer, cs2pr
 
             -   name: Install dependencies
@@ -57,7 +60,7 @@ jobs:
                 run: mkdir -p tests/app/public/build && cp -r public/* tests/app/public/build
 
             -   name: Run phpunit unit test suite
-                run: vendor/bin/phpunit -c phpunit.xml.dist --testsuite "AdminBundle Test Suite"
+                run: vendor/bin/phpunit -c phpunit.xml.dist --no-coverage --testsuite "AdminBundle Test Suite"
 
                 # The functional suite boots the kernel, so it only passes once a change is complete. Feature
                 # branches are reviewed as a stack of partial steps, where an intermediate branch is not expected
@@ -68,14 +71,14 @@ jobs:
 
             -   name: Run phpunit functional test suite
                 if: ${{ github.ref_name == 'master' || github.ref_name == 'feat/v2.0' }}
-                run: vendor/bin/phpunit -c phpunit.xml.dist --testsuite "AdminBundle Functional Test Suite"
+                run: vendor/bin/phpunit -c phpunit.xml.dist --no-coverage --testsuite "AdminBundle Functional Test Suite"
 
                 # Unconditional, unlike the functional suite above: a service wired with a type its
                 # constructor refuses is a defect on its own branch, not something that only matters once
                 # the change is complete. It needs no database, and the container only type checks an
                 # argument when it instantiates the service, so booting the kernel never catches this.
             -   name: Lint the container
-                run: vendor/bin/phpunit -c phpunit.xml.dist tests/functional/ContainerLintTest.php
+                run: vendor/bin/phpunit -c phpunit.xml.dist --no-coverage tests/functional/ContainerLintTest.php
 
             -   name: Run php-cs-fixer
                 run: PHP_CS_FIXER_IGNORE_ENV=1 php-cs-fixer fix --dry-run --using-cache=no --verbose --diff --allow-risky=yes --config .php-cs-fixer.dist.php
@@ -99,4 +102,4 @@ jobs:
                     path: |
                         node_modules
                         vendor
-                    key: ${{ runner.os }}-vendor
+                    key: ${{ runner.os }}-php${{ matrix.php_version }}-vendor
