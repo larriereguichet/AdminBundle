@@ -53,6 +53,36 @@ final class IndexFilterTest extends WebTestCase
         self::assertSame(1, $this->countRows(['name' => 'Alan', 'birthDate' => ['from' => '2000-01-01', 'to' => '']]));
     }
 
+    #[Test]
+    public function itRendersTheFilterFormClosedOnAnUnfilteredList(): void
+    {
+        $crawler = $this->client->request('GET', '/authors/index');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('details.admin-filters');
+        self::assertNull($crawler->filter('details.admin-filters')->attr('open'));
+        self::assertCount(1, $crawler->filter('details.admin-filters input[name="lag_admin_filter[name]"]'));
+        self::assertCount(1, $crawler->filter('details.admin-filters input[type="date"][name="lag_admin_filter[birthDate][from]"]'));
+        self::assertCount(1, $crawler->filter('details.admin-filters input[type="date"][name="lag_admin_filter[birthDate][to]"]'));
+    }
+
+    #[Test]
+    public function itFiltersThroughTheRenderedForm(): void
+    {
+        $crawler = $this->client->request('GET', '/authors/index');
+        $form = $crawler->filter('form.admin-filters-form')->form([
+            'lag_admin_filter[birthDate][from]' => '2000-01-15',
+        ]);
+
+        $crawler = $this->client->submit($form);
+
+        self::assertResponseIsSuccessful();
+        self::assertSame(2, $crawler->filter('table.admin-table tbody tr')->count());
+        // The submitted filters stay visible, and the form keeps their values
+        self::assertNotNull($crawler->filter('details.admin-filters')->attr('open'));
+        self::assertSame('2000-01-15', $crawler->filter('input[name="lag_admin_filter[birthDate][from]"]')->attr('value'));
+    }
+
     /** @param array<string, mixed> $filters */
     private function countRows(array $filters): int
     {

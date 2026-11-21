@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use LAG\AdminBundle\Twig\Component\Cell\Cell;
+use LAG\AdminBundle\Twig\Component\Filters;
 use LAG\AdminBundle\Twig\Component\Grid;
 use LAG\AdminBundle\Twig\Component\GridHeader;
 use LAG\AdminBundle\Twig\Component\Links;
@@ -56,6 +57,13 @@ return static function (ContainerConfigurator $container): void {
         ->tag('twig.component', [
             'key' => 'lag_admin:links',
             'template' => '@LAGAdmin/components/links.html.twig',
+            'expose_public_props' => true,
+        ])
+    ;
+    $services->set(Filters::class)
+        ->tag('twig.component', [
+            'key' => 'lag_admin:filters',
+            'template' => '@LAGAdmin/components/filters.html.twig',
             'expose_public_props' => true,
         ])
     ;

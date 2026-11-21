@@ -239,3 +239,10 @@
         <trix-editor input="{{ id }}"{{ block('attributes') }}></trix-editor>
     </div>
 {% endblock lag_admin_textarea_widget %}
+
+{% block lag_admin_date_range_widget %}
+    <div class="row g-2">
+        <div class="col">{{ form_row(form.from) }}</div>
+        <div class="col">{{ form_row(form.to) }}</div>
+    </div>
+{% endblock %}
