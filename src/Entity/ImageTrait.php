@@ -23,6 +23,10 @@ trait ImageTrait
     #[ORM\Column(nullable: true)]
     private ?string $name = null;
 
+    /** Name of the LiipImagine filter set used to render the image, the bundle default when null. */
+    #[ORM\Column(nullable: true)]
+    private ?string $filter = null;
+
     private ?File $file = null;
 
     private ?object $owner = null;
@@ -80,6 +84,16 @@ trait ImageTrait
     public function setName(?string $name): void
     {
         $this->name = $name;
+    }
+
+    public function getFilter(): ?string
+    {
+        return $this->filter;
+    }
+
+    public function setFilter(?string $filter): void
+    {
+        $this->filter = $filter;
     }
 
     public function getOwner(): ?object
