@@ -1,4 +1,8 @@
 v2.0:
+- BREAKING: `ImageAwareInterface::setImage()` accepts null, so that a single image can be optional. An
+  implementation declaring a non nullable parameter has to widen it to `?ImageInterface`. Saving an
+  `ImageAwareInterface` entity without an image no longer fails on a TypeError in the upload listener,
+  and `ImageAwareTrait::setImage(null)` no longer fails on a call on null
 - BREAKING: `ImageTrait` moved from `LAG\AdminBundle\Image` to `LAG\AdminBundle\Entity`, next to the
   `Image` entity, since it carries the Doctrine mapping. Update the `use` statement of every entity using it
 - BREAKING: `ImageInterface` gains `getFilter()` and `setFilter()`, and `ImageTrait` a nullable `filter`

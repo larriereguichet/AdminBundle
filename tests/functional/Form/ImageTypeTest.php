@@ -72,7 +72,20 @@ final class ImageTypeTest extends KernelTestCase
         unlink($path);
     }
 
-    private function createForm(Image $image, ?string $locale = null): FormInterface
+    #[Test]
+    public function itLeavesAnOptionalImageEmpty(): void
+    {
+        $form = $this->createForm(null, options: ['required' => false, 'data_class' => Image::class]);
+        $form->submit(['file' => null]);
+
+        // An optional single image left empty must give no image at all, rather than an empty one that
+        // the missing file check then rejects.
+        self::assertTrue($form->isValid());
+        self::assertNull($form->getData());
+    }
+
+    /** @param array<string, mixed> $options */
+    private function createForm(?Image $image, ?string $locale = null, array $options = []): FormInterface
     {
         self::bootKernel();
 
@@ -82,6 +95,6 @@ final class ImageTypeTest extends KernelTestCase
         /** @var FormFactoryInterface $formFactory */
         $formFactory = self::getContainer()->get('form.factory');
 
-        return $formFactory->create(ImageType::class, $image, ['csrf_protection' => false]);
+        return $formFactory->create(ImageType::class, $image, ['csrf_protection' => false] + $options);
     }
 }

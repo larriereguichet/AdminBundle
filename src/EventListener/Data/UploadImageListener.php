@@ -20,7 +20,8 @@ final readonly class UploadImageListener
     {
         $data = $event->getData();
 
-        if ($data instanceof ImageAwareInterface) {
+        // A single image is optional: an entity saved without one has nothing to upload
+        if ($data instanceof ImageAwareInterface && $data->getImage() !== null) {
             $this->uploader->uploadImage($data->getImage());
         }
 

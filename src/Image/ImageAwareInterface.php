@@ -8,5 +8,5 @@ interface ImageAwareInterface
 {
     public function getImage(): ?ImageInterface;
 
-    public function setImage(ImageInterface $images): void;
+    public function setImage(?ImageInterface $image): void;
 }
