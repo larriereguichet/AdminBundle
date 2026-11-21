@@ -63,6 +63,18 @@ final class UploadImageListenerTest extends TestCase
 
     #[Test]
     #[DataProvider('operations')]
+    public function itSkipsAnImageAwareEntityWithoutImage(OperationInterface $operation): void
+    {
+        $author = new Author();
+        $author->setImage(null);
+
+        $this->uploader->expects($this->never())->method('uploadImage');
+
+        $this->listener->__invoke(new DataEvent($author, $operation));
+    }
+
+    #[Test]
+    #[DataProvider('operations')]
     public function itUploadsOneImage(OperationInterface $operation): void
     {
         $author = new Author();

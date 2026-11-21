@@ -16,6 +16,6 @@ trait ImageAwareTrait
     public function setImage(?ImageInterface $image): void
     {
         $this->image = $image;
-        $image->setOwner($this);
+        $image?->setOwner($this);
     }
 }
