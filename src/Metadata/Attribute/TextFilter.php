@@ -33,13 +33,13 @@ class TextFilter extends Filter
         );
     }
 
-    /** @return array<string, string>|null */
+    /** @return array<string>|null */
     public function getProperties(): ?array
     {
         return $this->properties;
     }
 
-    /** @param array<string, string> $properties */
+    /** @param array<string> $properties */
     public function withProperties(array $properties): self
     {
         $self = clone $this;
