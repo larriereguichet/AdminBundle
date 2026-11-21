@@ -5,6 +5,13 @@ v2.0:
   column holding the name of the LiipImagine filter set the image is rendered with. Generate a Doctrine
   migration for every entity using the trait. A class implementing `ImageInterface` without the trait has
   to add both methods
+- the `lag_admin:image` Twig component renders an image, or the image of an `ImageAwareInterface` object,
+  through a LiipImagine filter set: `<twig:lag_admin:image :image="product" filter="my_filter" alt="..." />`.
+  The `filter` passed to the component wins over the one stored on the image, and `lag_admin_full` is used
+  when neither is set. Nothing is rendered for a missing image or an image without a path. The component
+  is registered only when LiipImagineBundle is enabled, and needs its routes imported
+- BREAKING: `LAG\AdminBundle\Twig\Component\Cell\ImageComponent` is removed. It was registered under
+  the same `lag_admin:image` name and rendered a template that did not exist
 - SECURITY: the `permissions` declared on a resource or an operation are enforced again. AccessListener
   was tagged on kernel.request with no priority, so it ran before InitializeResourceContextListener
   filled the resource context at -255; it found no operation, returned without voting, and granted

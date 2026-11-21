@@ -1,0 +1,4 @@
+{% if src %}
+    <img src="{{ src }}"
+         {{ attributes.without('src').defaults({alt: ''}) }}>
+{% endif %}
