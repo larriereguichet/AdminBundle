@@ -64,7 +64,10 @@ final readonly class TextFilterApplicator extends AbstractApplicator
                     \is_array($value) ? \count($value).' values' : '"'.get_debug_type($value).'"',
                 ));
             }
-            [$lower, $upper] = array_values($value);
+            // A range form submits named bounds, a plain array its bounds in order
+            [$lower, $upper] = \array_key_exists('from', $value) || \array_key_exists('to', $value)
+                ? [$value['from'] ?? null, $value['to'] ?? null]
+                : array_values($value);
             // Either bound may be left empty, which leaves the range open on that side
             $bounds = array_filter([
                 '>=' => [$lower, u($filter->getName())->prepend('filter_')->append('_from')->snake()->toString()],

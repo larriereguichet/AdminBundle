@@ -13,7 +13,10 @@ use LAG\AdminBundle\Metadata\Attribute as LAG;
 #[ORM\Table]
 #[LAG\Resource(
     operations: [
-        new LAG\Index(grid: 'authors'),
+        new LAG\Index(grid: 'authors', filters: [
+            new LAG\TextFilter(name: 'name'),
+            new LAG\DateRangeFilter(name: 'birthDate'),
+        ]),
         new LAG\Create(),
         new LAG\Update(),
         new LAG\Delete(),
@@ -40,4 +43,7 @@ class Author
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[LAG\RichText]
     public ?string $biography = null;
+
+    #[ORM\Column(nullable: true)]
+    public ?\DateTimeImmutable $birthDate = null;
 }

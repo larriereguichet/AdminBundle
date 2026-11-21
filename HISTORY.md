@@ -1,4 +1,9 @@
 v2.0:
+- the `DateRangeFilter` filters a date or datetime property between two optional dates, both days
+  included: `new DateRangeFilter(name: 'publishedAt')`. Its `DateRangeType` form submits
+  `['from' => ?DateTimeImmutable, 'to' => ?DateTimeImmutable]`, "from" at the start of its day and "to"
+  at its end, and a date left empty leaves the range open on that side. It is applied as a `between`
+  text filter, whose value can also be such an array of named bounds
 - a text filter declared without `properties` filters on the property of its name. It left the query
   unfiltered, since its applicator had no column to compare
 - SECURITY: the `between` comparator of a text filter binds its bounds as query parameters. It spliced

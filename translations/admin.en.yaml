@@ -39,6 +39,8 @@ lag_admin:
         apply: Apply
         cancel: Cancel
         create: Create
+        date_from: From
+        date_to: To
         delete: Delete
         filter: Filter
         hide_filters: Hide the filters
