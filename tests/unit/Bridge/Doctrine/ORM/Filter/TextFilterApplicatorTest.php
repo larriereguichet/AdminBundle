@@ -10,6 +10,7 @@ use Doctrine\ORM\Query\Expr;
 use Doctrine\ORM\QueryBuilder;
 use LAG\AdminBundle\Bridge\Doctrine\ORM\Filter\TextFilterApplicator;
 use LAG\AdminBundle\Exception\Exception;
+use LAG\AdminBundle\Metadata\Attribute\DateRangeFilter;
 use LAG\AdminBundle\Metadata\Attribute\TextFilter;
 use LAG\AdminBundle\Metadata\FilterInterface;
 use LAG\AdminBundle\Metadata\OperationInterface;
@@ -242,6 +243,30 @@ final class TextFilterApplicatorTest extends TestCase
         $this->applicator->apply($this->makeOperation(), $filter, $upperOnly, ['', '20']);
         self::assertSame('SELECT book FROM App\Entity\Book book WHERE book.price <= :filter_price_to', $upperOnly->getDQL());
         self::assertNull($upperOnly->getParameter('filter_price_from'));
+    }
+
+    #[Test]
+    public function itAppliesADateRangeFilter(): void
+    {
+        $filter = new DateRangeFilter('publishedAt', properties: ['publishedAt']);
+        $from = new \DateTimeImmutable('2026-01-10 00:00:00');
+        $to = new \DateTimeImmutable('2026-01-20 23:59:59.999999');
+
+        $range = $this->createRealQueryBuilder();
+        $this->applicator->apply($this->makeOperation(), $filter, $range, ['from' => $from, 'to' => $to]);
+        self::assertSame(
+            'SELECT book FROM App\\Entity\\Book book WHERE book.publishedAt >= :filter_published_at_from AND book.publishedAt <= :filter_published_at_to',
+            $range->getDQL(),
+        );
+        self::assertSame($from, $range->getParameter('filter_published_at_from')?->getValue());
+        self::assertSame($to, $range->getParameter('filter_published_at_to')?->getValue());
+
+        $untilOnly = $this->createRealQueryBuilder();
+        $this->applicator->apply($this->makeOperation(), $filter, $untilOnly, ['from' => null, 'to' => $to]);
+        self::assertSame(
+            'SELECT book FROM App\\Entity\\Book book WHERE book.publishedAt <= :filter_published_at_to',
+            $untilOnly->getDQL(),
+        );
     }
 
     protected function setUp(): void

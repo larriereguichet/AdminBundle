@@ -6,10 +6,12 @@ namespace LAG\AdminBundle\Tests\Unit\Metadata\Factory;
 
 use LAG\AdminBundle\Exception\Resource\MissingResourceNameException;
 use LAG\AdminBundle\Metadata\Attribute\Create;
+use LAG\AdminBundle\Metadata\Attribute\DateRangeFilter;
 use LAG\AdminBundle\Metadata\Attribute\Delete;
 use LAG\AdminBundle\Metadata\Attribute\Index;
 use LAG\AdminBundle\Metadata\Attribute\Resource;
 use LAG\AdminBundle\Metadata\Attribute\Show;
+use LAG\AdminBundle\Metadata\Attribute\TextFilter;
 use LAG\AdminBundle\Metadata\Attribute\Update;
 use LAG\AdminBundle\Metadata\Factory\ResourceCollectionAttributeMetadataFactory;
 use LAG\AdminBundle\Metadata\Factory\ResourceCollectionMetadataFactoryInterface;
@@ -58,7 +60,10 @@ final class ResourceCollectionAttributeMetadataFactoryTest extends TestCase
             shortName: 'author',
             resourceClass: Author::class,
             operations: [
-                new Index(grid: 'authors'),
+                new Index(grid: 'authors', filters: [
+                    new TextFilter(name: 'name'),
+                    new DateRangeFilter(name: 'birthDate'),
+                ]),
                 new Create(),
                 new Update(),
                 new Delete(),
