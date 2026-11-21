@@ -57,40 +57,38 @@ final readonly class TextFilterApplicator extends AbstractApplicator
         $method = $filter->getOperator() === 'and' ? 'andWhere' : 'orWhere';
 
         if ($filter->getComparator() === 'between') {
-            if (!\is_array($value)) {
-                throw new Exception(\sprintf('The parameters for a "between" comparison filter are invalid, expected an array of 2 parameters, got "%s"', get_debug_type($value)));
+            if (!\is_array($value) || \count($value) !== 2) {
+                throw new Exception(\sprintf(
+                    'The value of the "between" filter "%s" is invalid, expected an array of 2 bounds, got %s',
+                    $filter->getName(),
+                    \is_array($value) ? \count($value).' values' : '"'.get_debug_type($value).'"',
+                ));
             }
+            [$lower, $upper] = array_values($value);
+            // Either bound may be left empty, which leaves the range open on that side
+            $bounds = array_filter([
+                '>=' => [$lower, u($filter->getName())->prepend('filter_')->append('_from')->snake()->toString()],
+                '<=' => [$upper, u($filter->getName())->prepend('filter_')->append('_to')->snake()->toString()],
+            ], static fn (array $bound): bool => $bound[0] !== null && $bound[0] !== '');
 
-            if (\count($value) === 2) {
-                throw new Exception(\sprintf('The parameters for a "between" comparison filter are invalid, expected 2 parameters, got "%s"', \count($value)));
+            if ($bounds === []) {
+                return;
             }
-            $parameterName1 = u($filter->getName())
-                ->prepend('filter_')
-                ->append('_1')
-                ->snake()
-                ->toString()
-            ;
-            $parameterName2 = u($filter->getName())
-                ->prepend('filter_')
-                ->append('_2')
-                ->snake()
-                ->toString()
-            ;
             $wheres = [];
 
             foreach ($properties as $property) {
-                $dql = u('entity.field >= :lower_value and entity.field <= :upper_value')
-                    ->replace('entity', $alias)
-                    ->replace('field', $property)
-                    ->replace('lower_value', $value[0])
-                    ->replace('upper_value', $value[1])
-                    ->toString()
-                ;
-                $wheres[] = $dql;
+                $conditions = [];
+
+                foreach ($bounds as $comparison => [, $parameterName]) {
+                    $conditions[] = \sprintf('%s.%s %s :%s', $alias, $property, $comparison, $parameterName);
+                }
+                $wheres[] = $queryBuilder->expr()->andX(...$conditions);
             }
             $queryBuilder->$method($queryBuilder->expr()->orX(...$wheres));
-            $queryBuilder->setParameter($parameterName1, $value[0]);
-            $queryBuilder->setParameter($parameterName2, $value[1]);
+
+            foreach ($bounds as [$boundValue, $parameterName]) {
+                $queryBuilder->setParameter($parameterName, $boundValue);
+            }
         }
 
         if ($filter->getComparator() === 'like') {
