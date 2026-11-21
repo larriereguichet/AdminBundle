@@ -1,4 +1,7 @@
 v2.0:
+- a filter left empty in the filter form is no longer applied. Every field of the form was, so an `equals`
+  filter left blank compared the column against null and emptied the list. A value is empty when it is
+  null, an empty string, or an array or collection whose every element is empty
 - `ImageUploader::removeImage()` deletes the stored file again. It nulled the path before reading it, so
   Flysystem received null and the file stayed in the storage. An image never uploaded, or whose file is
   already gone, is now detached without touching the storage
