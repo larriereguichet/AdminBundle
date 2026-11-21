@@ -7,7 +7,6 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 use LAG\AdminBundle\Routing\UrlGenerator\LinkUrlGeneratorInterface;
 use LAG\AdminBundle\Routing\UrlGenerator\OperationUrlGeneratorInterface;
 use LAG\AdminBundle\Twig\Component\Cell\FormComponent;
-use LAG\AdminBundle\Twig\Component\Cell\ImageComponent;
 use LAG\AdminBundle\Twig\Component\Cell\Link;
 use LAG\AdminBundle\Twig\Component\Cell\MapComponent;
 use LAG\AdminBundle\Twig\Component\Text;
@@ -68,7 +67,6 @@ return static function (ContainerConfigurator $container): void {
     $services->set(Text::class)->autoconfigure();
     $services->set(Link::class)->autoconfigure();
     $services->set(MapComponent::class)->autoconfigure();
-    $services->set(ImageComponent::class)->autoconfigure();
     $services->set(FormComponent::class)
         ->autoconfigure()
         ->arg('$formFactory', service('form.factory'))
