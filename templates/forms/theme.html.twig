@@ -241,8 +241,14 @@
 {% endblock lag_admin_textarea_widget %}
 
 {% block lag_admin_date_range_widget %}
+    {# Without the margin of a form row, the dates line up with the fields around the range #}
     <div class="row g-2">
-        <div class="col">{{ form_row(form.from) }}</div>
-        <div class="col">{{ form_row(form.to) }}</div>
+        {% for date in [form.from, form.to] %}
+            <div class="col">
+                {{ form_label(date) }}
+                {{ form_widget(date) }}
+                {{ form_errors(date) }}
+            </div>
+        {% endfor %}
     </div>
 {% endblock %}

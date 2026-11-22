@@ -10,9 +10,10 @@
     <div class="card-body">
         {# The action drops the query string, so a new filter starts over from the first page #}
         {{ form_start(form, {action: app.request.pathInfo, attr: {class: 'admin-filters-form'}}) }}
-            <div class="row g-3">
+            {# Aligned on their bottom edge: a date range stacks a legend above its labels #}
+            <div class="row g-3 align-items-end">
                 {% for child in form %}
-                    <div class="col-12 col-md-6 col-xl-3">
+                    <div class="col-12 col-sm-auto">
                         {{ form_row(child) }}
                     </div>
                 {% endfor %}
