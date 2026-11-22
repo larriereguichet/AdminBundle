@@ -1,4 +1,7 @@
 v2.0:
+- a date property renders nothing for a null date, which the date filters formatted as the current
+  date, and skips its date part when `dateFormat` is "none", which printed a raw ICU pattern. A time
+  only column is `#[Date(dateFormat: 'none', timeFormat: 'short')]`
 - the filter form translates its labels and choices in the domain of the resource. It set no domain, so
   they were displayed as raw translation keys. A filter can still declare its own `translation_domain` in
   its form options

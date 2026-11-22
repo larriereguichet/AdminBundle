@@ -1,7 +1,12 @@
 <p {{ attributes }}>
-    <span class="date">{{ data|format_datetime(property.dateFormat, 'none') }}</span>
+    {# A null date stays empty: the date filters would otherwise format it as the current date #}
+    {% if data is not null %}
+        {% if property.dateFormat != 'none' %}
+            <span class="date">{{ data|format_datetime(property.dateFormat, 'none') }}</span>
+        {% endif %}
 
-    {% if property.timeFormat != 'none' %}
-        <span class="time">{{ data|format_datetime('none', property.timeFormat) }}</span>
+        {% if property.timeFormat != 'none' %}
+            <span class="time">{{ data|format_datetime('none', property.timeFormat) }}</span>
+        {% endif %}
     {% endif %}
 </p>
