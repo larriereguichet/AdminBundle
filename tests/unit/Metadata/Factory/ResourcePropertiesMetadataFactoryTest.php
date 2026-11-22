@@ -53,6 +53,30 @@ final class ResourcePropertiesMetadataFactoryTest extends TestCase
     }
 
     #[Test]
+    public function itTranslatesAPropertyWithoutDomainInTheResourceDomain(): void
+    {
+        $resource = new Resource(
+            shortName: 'book',
+            application: 'admin',
+            resourceClass: \stdClass::class,
+            translationDomain: 'admin',
+        );
+        $resourceFactory = $this->createStub(ResourceMetadataFactoryInterface::class);
+        $resourceFactory->method('createMetadata')->willReturn($resource);
+
+        $propertiesFactory = $this->createStub(PropertyCollectionMetadataFactoryInterface::class);
+        $propertiesFactory->method('createMetadata')->willReturn([
+            new Text('status'),
+            new Text('title', translationDomain: 'books'),
+        ]);
+
+        $properties = (new ResourcePropertiesMetadataFactory($resourceFactory, $propertiesFactory))->createMetadata('book')->getProperties();
+
+        self::assertSame('admin', $properties['status']->getTranslationDomain());
+        self::assertSame('books', $properties['title']->getTranslationDomain());
+    }
+
+    #[Test]
     public function itDoesNotLeakTheSortingPathToTheNextProperty(): void
     {
         $resource = new Resource(
@@ -159,6 +183,8 @@ final class ResourcePropertiesMetadataFactoryTest extends TestCase
                 'withLabel',
                 'withPropertyPath',
                 'withSortingPath',
+                'getTranslationDomain',
+                'withTranslationDomain',
                 'withText',
                 'withOperation',
             ])
@@ -172,6 +198,7 @@ final class ResourcePropertiesMetadataFactoryTest extends TestCase
         $link->method('getPropertyPath')->willReturn(null);
         $link->method('getText')->willReturn(null);
         $link->method('getOperation')->willReturn(null);
+        $link->method('getTranslationDomain')->willReturn(null);
 
         $resourceFactory = $this->createMock(ResourceMetadataFactoryInterface::class);
         $resourceFactory
@@ -210,6 +237,13 @@ final class ResourcePropertiesMetadataFactoryTest extends TestCase
             ->method('withSortingPath')
             ->with(null)
             ->willReturn($linkWithSortingPath)
+        ;
+        // The resource declares no translation domain, so the property keeps none
+        $linkWithSortingPath
+            ->expects($this->once())
+            ->method('withTranslationDomain')
+            ->with(null)
+            ->willReturnSelf()
         ;
         $linkWithSortingPath
             ->expects($this->once())

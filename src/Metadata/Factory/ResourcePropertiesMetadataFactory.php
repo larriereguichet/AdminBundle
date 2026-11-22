@@ -61,6 +61,9 @@ final readonly class ResourcePropertiesMetadataFactory implements ResourceMetada
                 ->withLabel($label)
                 ->withPropertyPath($property->getPropertyPath() ?? $property->getName())
                 ->withSortingPath($sortingPath)
+                // The headers already translate in the resource domain: a property without its own domain
+                // would otherwise translate its values in the "messages" domain of the Twig templates
+                ->withTranslationDomain($property->getTranslationDomain() ?? $resource->getTranslationDomain())
             ;
 
             if ($property instanceof Link) {
