@@ -1,4 +1,7 @@
 v2.0:
+- a property without its own `translationDomain` translates its values in the domain of its resource,
+  as the grid headers already did. The property templates fell back on the "messages" domain, so the
+  values of a map or a boolean property were displayed as raw translation keys
 - the filter form is rendered on index pages again, above the grid, for an operation that declares
   filters. It was commented out, so filters could only be applied through the query string. The form is
   a native `<details>` disclosure, open when the list is filtered, styled with Bootstrap 5 and
