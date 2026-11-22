@@ -1,4 +1,7 @@
 v2.0:
+- the filter form translates its labels and choices in the domain of the resource. It set no domain, so
+  they were displayed as raw translation keys. A filter can still declare its own `translation_domain` in
+  its form options
 - a property without its own `translationDomain` translates its values in the domain of its resource,
   as the grid headers already did. The property templates fell back on the "messages" domain, so the
   values of a map or a boolean property were displayed as raw translation keys

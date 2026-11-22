@@ -8,6 +8,7 @@ use LAG\AdminBundle\Metadata\CollectionOperationInterface;
 use LAG\AdminBundle\Resource\Context\ResourceContextInterface;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 final class FilterType extends AbstractType
@@ -36,6 +37,11 @@ final class FilterType extends AbstractType
             ->setDefaults([
                 'csrf_protection' => false,
                 'method' => 'GET',
+                // The filter labels and choices translate in the resource domain, as its grid does. The fields
+                // inherit it unless a filter declares its own translation_domain in its form options
+                'translation_domain' => fn (Options $options): ?string => $this->resourceContext->hasResource()
+                    ? $this->resourceContext->getResource()->getTranslationDomain()
+                    : null,
             ])
 
             ->define('filters')
