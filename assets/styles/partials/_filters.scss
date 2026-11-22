@@ -1,0 +1,14 @@
+// The filter panel fits its fields instead of spanning the whole content width
+.admin-filters {
+  width: fit-content;
+  max-width: 100%;
+
+  > summary {
+    cursor: pointer;
+  }
+
+  // Sized to their content, the fields would shrink to their placeholder: keep them usable
+  .admin-filters-form > .row > * {
+    min-width: 14rem;
+  }
+}

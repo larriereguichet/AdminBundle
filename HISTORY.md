@@ -1,4 +1,7 @@
 v2.0:
+- the filter panel fits its fields instead of spanning the whole content width, keeps each field at a
+  usable width, and aligns the fields on their bottom edge, so that a date range, which stacks its
+  legend above its labels, lines up with the fields around it
 - a date property renders nothing for a null date, which the date filters formatted as the current
   date, and skips its date part when `dateFormat` is "none", which printed a raw ICU pattern. A time
   only column is `#[Date(dateFormat: 'none', timeFormat: 'short')]`
