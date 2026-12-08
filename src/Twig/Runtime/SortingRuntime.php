@@ -22,7 +22,7 @@ final readonly class SortingRuntime implements RuntimeExtensionInterface
         ?string $currentOrder,
     ): string {
         $request = $this->requestStack->getCurrentRequest();
-        $query = $request !== null ? $request->query->all() : [];
+        $query = $request?->query->all() ?? [];
 
         $nextOrder = ($currentSort === $fieldName && strtolower((string) $currentOrder) === 'asc') ? 'desc' : 'asc';
         $query[$sortParameter] = $fieldName;
