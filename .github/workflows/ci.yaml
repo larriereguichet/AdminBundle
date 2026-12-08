@@ -37,11 +37,17 @@ jobs:
             -   name: Install dependencies
                 run: composer install --no-interaction
 
+            -   name: Setup Node
+                uses: actions/setup-node@v7
+                with:
+                    node-version: '26'
+
+            # Node 25+ no longer ships corepack, so yarn is not on the path by default
             -   name: Install yarn dependencies
-                run: yarn install --force
+                run: npx --yes yarn@1.22.22 install --force
 
             -   name: Build yarn dependencies
-                run: yarn run encore production
+                run: npx --yes yarn@1.22.22 run encore production
 
             -   name: Copy assets files for functionnal tests
                 run: mkdir -p tests/app/public/build && cp -r public/* tests/app/public/build

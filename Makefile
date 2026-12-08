@@ -1,6 +1,7 @@
 current_dir = $(shell pwd)
 DOCKER_COMPOSE=docker compose
 JS = $(DOCKER_COMPOSE) run --rm js
+YARN = $(JS) npx --yes yarn@1.22.22
 
 .PHONY: tests phpunit phpstan rector var-dump-checker cs
 
@@ -48,13 +49,13 @@ var-dump-checker:
 assets: assets.install assets.production
 
 assets.dev:
-	$(JS) yarn run encore dev
+	$(YARN) run encore dev
 
 assets.watch:
-	$(JS) yarn run encore dev --watch
+	$(YARN) run encore dev --watch
 
 assets.production:
-	$(JS) yarn run encore production
+	$(YARN) run encore production
 
 assets.install:
-	$(JS) yarn install
+	$(YARN) install

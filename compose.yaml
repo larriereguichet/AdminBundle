@@ -12,8 +12,8 @@ services:
             - .docker/mysql/data:/var/lib/mysql
 
     js:
-        image: node:20-slim
+        image: node:26-slim
         volumes:
             - .:/srv/admin-bundle
         working_dir: /srv/admin-bundle
-        command: bash -c "yarn encore dev --watch"
+        command: npx --yes yarn@1.22.22 encore dev --watch
