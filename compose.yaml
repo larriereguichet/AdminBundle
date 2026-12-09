@@ -16,4 +16,6 @@ services:
         volumes:
             - .:/srv/admin-bundle
         working_dir: /srv/admin-bundle
-        command: npx --yes yarn@1.22.22 encore dev --watch
+        environment:
+            COREPACK_ENABLE_DOWNLOAD_PROMPT: 0
+        command: npx --yes corepack@0.37.0 yarn encore dev --watch

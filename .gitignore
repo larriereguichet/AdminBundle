@@ -2,7 +2,6 @@
 /.claude/settings.local.json
 /bin
 /composer.lock
-/yarn.lock
 /tests/app/var
 /tests/app/public
 /var
@@ -13,6 +12,16 @@
 npm-debug.log
 yarn-error.log
 ###< symfony/webpack-encore-bundle ###
+
+###> yarn ###
+/.yarn/*
+!/.yarn/patches
+!/.yarn/plugins
+!/.yarn/releases
+!/.yarn/sdks
+!/.yarn/versions
+/.pnp.*
+###< yarn ###
 
 ###> phpunit/phpunit ###
 /phpunit.xml
