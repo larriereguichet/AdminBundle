@@ -32,14 +32,14 @@ interface OperationInterface extends RolesOwnerInterface, WorkflowAwareInterface
 
     public function getRoute(): ?string;
 
-    /** @return array<string, mixed>|null */
+    /** @return array<int|string, mixed>|null */
     public function getRouteParameters(): ?array;
 
     public function getPath(): ?string;
 
     public function getRedirectRoute(): ?string;
 
-    /** @return array<string, mixed>|null */
+    /** @return array<int|string, mixed>|null */
     public function getRedirectRouteParameters(): ?array;
 
     public function getForm(): ?string;
@@ -64,10 +64,10 @@ interface OperationInterface extends RolesOwnerInterface, WorkflowAwareInterface
     #[Ignore]
     public function getResource(): ResourceInterface;
 
-    /** @return Link[]|null */
+    /** @return array<int|string, Link|string>|null */
     public function getContextualLinks(): ?array;
 
-    /** @return Link[]|null */
+    /** @return array<int|string, Link|string>|null */
     public function getItemLinks(): ?array;
 
     public function getRedirectOperation(): ?string;

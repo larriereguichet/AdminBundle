@@ -30,14 +30,14 @@ interface OperationMetadataInterface extends OperationInterface
 
     public function withRoute(?string $route): static;
 
-    /** @param array<string, mixed> $routeParameters */
+    /** @param array<int|string, mixed> $routeParameters */
     public function withRouteParameters(array $routeParameters): static;
 
     public function withPath(?string $path): static;
 
     public function withRedirectRoute(?string $targetRoute): static;
 
-    /** @param array<string, mixed> $targetRouteParameters */
+    /** @param array<int|string, mixed> $targetRouteParameters */
     public function withRedirectRouteParameters(?array $targetRouteParameters): static;
 
     public function withForm(?string $form): static;
@@ -61,10 +61,10 @@ interface OperationMetadataInterface extends OperationInterface
 
     public function setResource(ResourceInterface $resource): static;
 
-    /** @param array<string, Link> $contextualLinks */
+    /** @param array<int|string, Link|string> $contextualLinks */
     public function withContextualLinks(array $contextualLinks): static;
 
-    /** @param array<Link> $itemLinks */
+    /** @param array<int|string, Link|string> $itemLinks */
     public function withItemLinks(array $itemLinks): static;
 
     public function withRedirectOperation(?string $redirectOperation): static;
