@@ -17,13 +17,13 @@ class Index extends CollectionOperation
     /**
      * @param array<string, mixed> $context
      * @param array<string>|null $permissions
-     * @param array<string, mixed>|null $routeParameters
+     * @param array<int|string, mixed>|null $routeParameters
      * @param array<string> $methods
-     * @param array<string, mixed> $redirectRouteParameters
+     * @param array<int|string, mixed> $redirectRouteParameters
      * @param array<string, mixed>|null $formOptions
      * @param array<string>|null $identifiers
-     * @param array<string, mixed>|null $contextualLinks
-     * @param array<string, mixed>|null $itemLinks
+     * @param array<int|string, Link|string>|null $contextualLinks
+     * @param array<int|string, Link|string>|null $itemLinks
      * @param array<string, mixed>|null $validationContext
      * @param array<string, mixed>|null $normalizationContext
      * @param array<string, mixed>|null $denormalizationContext

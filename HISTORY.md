@@ -1,4 +1,8 @@
 v2.0:
+- the PHPDoc of the operation attributes accepts what the bundle already handles, so phpstan no longer
+  rejects a valid configuration: `contextualLinks` and `itemLinks` are `array<int|string, Link|string>`,
+  a list of operation names or of `Link` included, and `routeParameters` and `redirectRouteParameters`
+  are `array<int|string, mixed>`, where an int key maps the property of the same name
 - BREAKING: PHP 8.5 is the minimum version, and the bundle is tested on PHP 8.5 and 8.6. PHP 8.4
   is no longer supported: upgrade PHP before upgrading the bundle
 - the filter panel fits its fields instead of spanning the whole content width, keeps each field at a

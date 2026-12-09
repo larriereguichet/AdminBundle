@@ -12,8 +12,8 @@ class Update extends Operation
 {
     /**
      * @param array<string, mixed> $context
-     * @param array<string, Link> $itemLinks
-     * @param array<string, Link> $contextualLinks
+     * @param array<int|string, Link|string>|null $itemLinks
+     * @param array<int|string, Link|string>|null $contextualLinks
      * @param array<string> $methods
      * @param array<string> $permissions
      * @param array<string> $identifiers
@@ -21,8 +21,8 @@ class Update extends Operation
      * @param array<string, mixed> $denormalizationContext
      * @param array<string, mixed> $validationContext
      * @param array<string, mixed> $formOptions
-     * @param array<string, mixed> $routeParameters
-     * @param array<string, mixed> $redirectRouteParameters
+     * @param array<int|string, mixed>|null $routeParameters
+     * @param array<int|string, mixed>|null $redirectRouteParameters
      */
     public function __construct(
         string $name = 'update',
