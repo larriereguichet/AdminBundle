@@ -10,6 +10,7 @@ jobs:
         env:
             extensions: json
             composer_version: 2
+            COREPACK_ENABLE_DOWNLOAD_PROMPT: 0
         strategy:
             matrix:
                 php_version:
@@ -42,12 +43,15 @@ jobs:
                 with:
                     node-version: '26'
 
-            # Node 25+ no longer ships corepack, so yarn is not on the path by default
+            # Node 25+ no longer ships corepack, which runs the yarn version pinned in package.json
+            -   name: Enable corepack
+                run: npm install --global corepack@0.37.0 && corepack enable
+
             -   name: Install yarn dependencies
-                run: npx --yes yarn@1.22.22 install --force
+                run: yarn install --immutable
 
             -   name: Build yarn dependencies
-                run: npx --yes yarn@1.22.22 run encore production
+                run: yarn run encore production
 
             -   name: Copy assets files for functionnal tests
                 run: mkdir -p tests/app/public/build && cp -r public/* tests/app/public/build

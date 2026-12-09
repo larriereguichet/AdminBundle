@@ -1,7 +1,7 @@
 current_dir = $(shell pwd)
 DOCKER_COMPOSE=docker compose
 JS = $(DOCKER_COMPOSE) run --rm js
-YARN = $(JS) npx --yes yarn@1.22.22
+YARN = $(JS) npx --yes corepack@0.37.0 yarn
 
 .PHONY: tests phpunit phpstan rector var-dump-checker cs
 
