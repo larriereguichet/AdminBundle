@@ -3715,7 +3715,7 @@ __metadata:
     sass: "npm:^1.55.0"
     sass-loader: "npm:^16.0.0"
     tom-select: "npm:^2.2.2"
-    trix: "npm:^2.1.15"
+    trix: "npm:^2.1.21"
     update-browserslist-db: "npm:^1.1.0"
     webpack: "npm:>=5.74.0 <5.112.0"
     webpack-cli: "npm:^7.3.2"
@@ -4060,12 +4060,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"trix@npm:^2.1.15":
-  version: 2.1.20
-  resolution: "trix@npm:2.1.20"
+"trix@npm:^2.1.21":
+  version: 2.1.21
+  resolution: "trix@npm:2.1.21"
   dependencies:
     dompurify: "npm:^3.2.5"
-  checksum: 10c0/a1746210a1323ec38a5dfa065a660ca5abc1e7e9c1934c9998eb651a829a7e74cc36110b1076b61659ed0a48fbc13c96016d810753cfda2bde7f8461e7ba3648
+  checksum: 10c0/2004df9193cf373bf87520400ccc8f0d6d186e670dbaf26079734535c2224785c90b99482b5fb79515d47ebb6a69ea4f7e39d10ccb85be688f225d89ee25adcd
   languageName: node
   linkType: hard
 
