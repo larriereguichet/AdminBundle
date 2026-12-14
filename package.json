@@ -24,7 +24,7 @@
     },
     "dependencies": {
         "tom-select": "^2.2.2",
-        "trix": "^2.1.15"
+        "trix": "^2.1.21"
     },
     "resolutions": {
         "css-minimizer-webpack-plugin/serialize-javascript": "^7.1.5",
