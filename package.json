@@ -16,7 +16,7 @@
         "autoprefixer": "^10.4.13",
         "core-js": "^3.25.5",
         "file-loader": "^6.0.0",
-        "sass": "^1.55.0",
+        "sass": "^2.2.0",
         "sass-loader": "^16.0.0",
         "update-browserslist-db": "^1.1.0",
         "webpack": ">=5.74.0 <5.112.0",
