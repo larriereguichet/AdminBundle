@@ -14,7 +14,7 @@
         "@hotwired/stimulus-webpack-helpers": "^1.0.1",
         "@symfony/webpack-encore": "^5.0.1",
         "autoprefixer": "^10.4.13",
-        "core-js": "^3.25.5",
+        "core-js": "^3.52.0",
         "file-loader": "^6.0.0",
         "sass": "^1.55.0",
         "sass-loader": "^16.0.0",
