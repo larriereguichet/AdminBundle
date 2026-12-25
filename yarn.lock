@@ -3712,7 +3712,7 @@ __metadata:
     autoprefixer: "npm:^10.4.13"
     core-js: "npm:^3.25.5"
     file-loader: "npm:^6.0.0"
-    sass: "npm:^1.55.0"
+    sass: "npm:^2.3.0"
     sass-loader: "npm:^16.0.0"
     tom-select: "npm:^2.2.2"
     trix: "npm:^2.1.15"
@@ -3748,9 +3748,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sass@npm:^1.55.0":
-  version: 1.108.2
-  resolution: "sass@npm:1.108.2"
+"sass@npm:^2.3.0":
+  version: 2.3.0
+  resolution: "sass@npm:2.3.0"
   dependencies:
     "@parcel/watcher": "npm:^2.4.1"
     chokidar: "npm:^5.0.0"
@@ -3761,7 +3761,7 @@ __metadata:
       optional: true
   bin:
     sass: sass.js
-  checksum: 10c0/957bc1d19bf06e2f5d9e6df3a6dc287aedc6b24ce5f343eaaba14a56c0fbe6c4fbfb536040a2e6b02076ccf0fc629c9c9947115157318c343ea416ad938012de
+  checksum: 10c0/c3422d19d67ce44457f78d447692dd90bcdaad4892dda5bdc40897e068a02fe198903c82b8024598b95ba934bd87a651eeb27b23821f4b85cf78a7ba27638285
   languageName: node
   linkType: hard
 
